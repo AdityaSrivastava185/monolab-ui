@@ -97,7 +97,7 @@ const cells = Array.from({ length: 53 * 7 }, (_, index) => {
 
 const cards = [
   {
-    title: "Components",
+    title: "UI Components",
     description:
       "Browse a growing collection of ready-to-use components.",
     imageSrc: "/images/build.svg",
@@ -172,7 +172,7 @@ const page = () => {
             <div className="max-w-5xl mx-auto">
               <div className="flex flex-row items-center justify-between">
                 <div>
-                  <h1 className="text-5xl font-light tracking-tight text-foreground">Select. Copy. Paste</h1>
+                  <h1 className="text-5xl tracking-tight text-foreground">Select. Copy. Paste</h1>
                   <p className="mt-3 max-w-xl text-lg text-foreground/60">
                     A collection of beautifully designed, accessible components and a flexible code distribution system. Built for developers who want complete control over their design systems.
                   </p>
@@ -189,6 +189,7 @@ const page = () => {
               <div className="w-full max-w-5xl pt-20 text-lg">
                 {/* <GithubActivity/> */}
                 <div>
+                  <p className="text-3xl pb-7">What we are building at Monolab</p>
                   <ComponentCards />
                 </div>
 

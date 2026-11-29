@@ -1,0 +1,64 @@
+import Link from "next/link"
+
+# Introduction
+
+MonoLab UI is a copy-paste component library for **Next.js**, **TypeScript**, and
+**Tailwind CSS**. The design is already built. The code is already yours. All that's
+left is for you to take it.
+
+## Why MonoLab UI exists ?
+
+Every component library starts the same way: <span class="underline">`npm install`</span> , wrap your app in a
+provider, and hope the next major version doesn't break your build.
+
+Then reality arrives. The library's design decisions slowly become yours whether
+you agree with them or not. You override styles with <span class="underline">`!important`</span> , you wrap
+components to change behavior they never exposed, and one day you're maintaining
+a fork of someone else's abstraction — three layers deep — just to change a
+border radius.
+
+<div className="rounded-xl border border-green-500/40 bg-[#14532d] px-3 py-1 text-white">
+  MonoLab UI takes a different position: <strong>you shouldn't adopt a library's decisions. You should take its work.</strong>
+</div>
+
+We hold the library to four principles:
+
+* **Code, not packages.** Every component is a single file you copy into your
+  project. There is nothing to install, nothing to update, and nothing to inherit.
+  Once copied, it is indistinguishable from the code you wrote yourself.
+
+* **Readable by design.** No wrappers, no style engines, no props hiding five
+  layers down. Every component is code your team can read, review, and refactor
+  like the rest of your codebase.
+
+* **Defaults you'd keep.** Each component ships with considered ink-and-paper
+  styling built on design tokens — restrained enough to ship, obvious enough
+  to restyle.
+
+* **No exits required.** Because the code is yours, there is no migration path,
+  no upgrade treadmill, and no moment where the library's roadmap becomes your
+  deadline.
+
+## Where to next
+
+<a
+  href="/docs/installation"
+  className="inline-flex items-center gap-2 border border-white/20 px-4 py-2 text-white transition-colors hover:border-white hover:bg-white/5 mb-10"
+>
+  Installation
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="16"
+    height="16"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <path d="m6 17 5-5-5-5" />
+    <path d="m13 17 5-5-5-5" />
+  </svg>
+</a>

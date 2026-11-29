@@ -1,163 +1,121 @@
+import React from "react";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import DocsSidebar from "@/components/(utility)/utility/ui/docs-sidebar";
+import { registry, type RegistryEntry } from "@/registry/registry";
+import { getComponentDoc } from "@/content/docs/docs-map";
+import VariantShowcase from "./code-window";
 
-import Header from '@/components/Header/Header'
-import Image from 'next/image'
-import Link from 'next/link'
-import React from 'react'
-
-const VariantDetails = [
-  {
-    id: 1,
-    title: "Primary Button",
-    description: "description Lorem ipsum, dolor sit amet consectetur adipisicing elit. Qui, cupiditate.",
-    code: `import React from "react";
-import {cn} from "@/lib/utils";
-Ghost emphasis — lowest emphasis, for toolbars and table rows.
-export const ButtonGhost = React.forwardRef<HTMLButtonElement,React.ButtonHTMLAttributes<HTMLButtonElement>
- >(({className, children, ...props }, ref) => {
-   return (
-<button
-ref={ref}
-className={cn(
-"inline-flex h-10 items-center justify-center gap-2 rounded-full",
-"px-5 text-sm text-muted transition-colors",
-"hover:bg-brand-tag-bg hover:text-foreground",
-focus-visible:ring-brand-orange",
-className
-)}
-{...props}
->
-{children}
-</button>
-);
- });`
-  },
-  {
-    id: 2,
-    title: "Primary Button",
-    description: "description Lorem ipsum, dolor sit amet consectetur adipisicing elit. Qui, cupiditate.",
-    code: `import React from "react";
-import {cn} from "@/lib/utils";
-Ghost emphasis — lowest emphasis, for toolbars and table rows.
-export const ButtonGhost = React.forwardRef<HTMLButtonElement,React.ButtonHTMLAttributes<HTMLButtonElement>
- >(({className, children, ...props }, ref) => {
-   return (
-<button
-ref={ref}
-className={cn(
-"inline-flex h-10 items-center justify-center gap-2 rounded-full",
-"px-5 text-sm text-muted transition-colors",
-"hover:bg-brand-tag-bg hover:text-foreground",
-focus-visible:ring-brand-orange",
-className
-)}
-{...props}
->
-{children}
-</button>
-);
- });`
-  },
-  {
-    id: 3,
-    title: "Primary Button",
-    description: "description Lorem ipsum, dolor sit amet consectetur adipisicing elit. Qui, cupiditate.",
-    code: `import React from "react";
-import {cn} from "@/lib/utils";
-Ghost emphasis — lowest emphasis, for toolbars and table rows.
-export const ButtonGhost = React.forwardRef<HTMLButtonElement,React.ButtonHTMLAttributes<HTMLButtonElement>
- >(({className, children, ...props }, ref) => {
-   return (
-<button
-ref={ref}
-className={cn(
-"inline-flex h-10 items-center justify-center gap-2 rounded-full",
-"px-5 text-sm text-muted transition-colors",
-"hover:bg-brand-tag-bg hover:text-foreground",
-focus-visible:ring-brand-orange",
-className
-)}
-{...props}
->
-{children}
-</button>
-);
- });`
-  },
-]
-
-const page = () => {
-  return (
-    <div>
-      <Header />
-      <div>
-        <div className='h-[400px] bg-brand-gray-dark flex flex-col items-center justify-between'>
-          <div className='w-full mx-auto h-auto max-w-220 relative z-10 flex flex-col items-center justify-between'>
-            <div className='flex flex-col gap-4 py-10 md:py-20 size-full items-center justify-center text-center'>
-              <p className='text-xs px-4 py-2 bg-brand-gray-darker/40 w-fit rounded-md'>BUTTON</p>
-              <h1 className='text-5xl max-w-xl text-center text-balance'>All button variants at one place</h1>
-              <div className='flex flex-col md:flex-row items-center justify-center gap-10'>
-                <p>27 Nov 2026</p>
-                <p>By Monolab</p>
-              </div>
-            </div>
-            <div className='hidden md:flex justify-between items-center w-full relative'>
-              <Link href={"/"} className='px-4 py-2 rounded-xl bg-foreground text-background'>Back to home
-              </Link>
-              <Link href={"/"} className='px-4 py-2 rounded-xl bg-foreground text-background'>
-                Share this post
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="max-w-[1740px] mx-auto px-4 py-10">
-          <div className="flex flex-col items-center justify-center">
-            <div className='flex flex-col gap-2'>
-              <div className='flex flex-col gap-5'>
-                {
-                  VariantDetails.map((item) => (
-                    <div key={item.id}>
-                      <div className='py-3'>
-                        <div>
-                          <p className='text-2xl'> {item.title} </p>
-                        </div>
-                        <div>
-                          <p>{item.description}</p>
-                        </div>
-                      </div>
-                      <div>
-                        <div className="w-full min-w-0 bg-brand-gray-darker/40 p-2 rounded-2xl">
-                          <div className='flex flex-row gap-2 my-3'>
-                            <div className='px-4 py-1 bg-brand-gray-darker text-foreground rounded-lg'>
-                              <Link href={""}>
-                                Code
-                              </Link>
-                            </div>
-                            <div className='px-4 py-1 '>
-                              <Link href={""}>
-                                Preview
-                              </Link>
-                            </div>
-                          </div>
-                          <div className="w-full min-w-0 overflow-hidden rounded-xl border border-brand-gray-darker bg-background-secondary">
-                            <pre className="w-full max-w-full overflow-x-auto p-5 font-mono text-sm leading-relaxed bg-brand-gray-darker/20">
-                              <code>{item.code}</code>
-                            </pre>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ))
-                }
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </div>
-    </div >
-  )
+export function generateStaticParams() {
+  return Object.keys(registry).map((id) => ({ id }));
 }
 
-export default page
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const entry = registry[id];
+  if (!entry) return {};
+  return {
+    title: `${entry.title} — MonoLab UI`,
+    description: entry.description,
+  };
+}
 
+function WhenToUseAndFeatures({ entry }: { entry: RegistryEntry }) {
+  return (
+    <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div>
+        <h2 className="scroll-m-20 border-b border-brand-gray-darker pb-2 text-2xl">
+          When to use
+        </h2>
+        <ul className="my-6 ml-6 list-disc space-y-2">
+          {entry.whenToUse.map((item) => (
+            <li key={item} className="leading-7">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h2 className="scroll-m-20 border-b border-brand-gray-darker pb-2 text-2xl">
+          Features
+        </h2>
+        <ul className="my-6 ml-6 list-disc space-y-2">
+          {entry.features.map((item) => (
+            <li key={item} className="leading-7">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
+const page = async ({ params }: { params: Promise<{ id: string }> }) => {
+  const { id } = await params;
+  const entry = registry[id];
+  if (!entry) notFound();
+
+  const Doc = getComponentDoc(entry.slug);
+
+  return (
+    <div className="flex min-h-screen bg-brand-gray-darker/20">
+      <DocsSidebar />
+      <main className="flex-1 px-8 pt-6 lg:px-16">
+        <div className="pt-[52px]">
+          <div className="px-8">
+            <div className="max-w-5xl mx-auto">
+              {/* Header */}
+              <div className="flex flex-col gap-3 pb-8">
+                <div className="flex flex-row items-center gap-2">
+                  <Link
+                    href="/v1/components"
+                    className="font-mono text-xs uppercase tracking-widest text-muted transition-colors hover:text-foreground"
+                  >
+                    Components
+                  </Link>
+                  <span className="font-mono text-xs text-muted">/</span>
+                  <span className="font-mono text-xs uppercase tracking-widest text-foreground">
+                    {entry.title}
+                  </span>
+                </div>
+                <h1 className="text-5xl font-light tracking-tight text-foreground">
+                  {entry.title}
+                </h1>
+                <p className="max-w-2xl text-lg text-foreground/60">
+                  {entry.description}
+                </p>
+                <div className="flex flex-row items-center gap-2 flex-wrap">
+                  {entry.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full bg-brand-tag-bg px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-muted"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              {/* MDX documentation */}
+              <div className="w-full max-w-3xl space-y-8 py-8 text-lg">
+                {Doc ? <Doc /> : null}
+              </div>
+
+              {/* Registry-driven sections */}
+              <WhenToUseAndFeatures entry={entry} />
+
+              <VariantShowcase entry={entry} />
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default page;

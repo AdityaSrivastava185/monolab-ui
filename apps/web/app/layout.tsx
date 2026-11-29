@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Familjen_Grotesk ,Geist, Geist_Mono } from "next/font/google";
+import { Familjen_Grotesk } from "next/font/google";
 // import { PostHogProvider } from "./providers";
 import { Analytics } from "@vercel/analytics/next";
 
@@ -31,7 +31,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${familjenGrotesk.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`dark ${familjenGrotesk.variable} `} suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
         <ThemeProvider
           attribute="class"

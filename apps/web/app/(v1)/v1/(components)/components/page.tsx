@@ -103,7 +103,7 @@ const page = async () => {
               ) : null} */}
             </div>
 
-            <div className="">
+            <div className="font-inter">
               <Introduction />
             </div>
           </div>

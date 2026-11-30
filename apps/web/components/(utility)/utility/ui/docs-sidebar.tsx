@@ -93,20 +93,12 @@ const DocsSidebar = () => {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-brand-gray-darker bg-background lg:flex">
-      {/* Header */}
-      <div className="flex items-center justify-between px-4 pt-4">
-        <div className="flex items-center gap-2.5">
-          <span className="text-lg text-foreground">
-            MonoLab UI
-          </span>
-        </div>
-      </div>
+    <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-brand-gray-darker bg-background lg:flex">
 
       {/* Navigation */}
       <nav
         aria-label="Docs"
-        className="flex-1 overflow-y-auto px-3 py-4"
+        className="flex-1 overflow-y-auto pr-3 py-4"
       >
         {docsNav.map((group, groupIndex) => (
           <div key={group.title}>
@@ -133,7 +125,7 @@ const DocsSidebar = () => {
                     {...(item.href?.startsWith("http")
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}
-                    className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors duration-200 tracking-wide font-inter ${
+                    className={`flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors duration-200 tracking-wide text-[15px] ${
                       isActive(item, pathname)
                         ? "bg-surface text-foreground"
                         : "text-foreground/50 hover:text-foreground"

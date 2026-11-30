@@ -2,74 +2,77 @@ import Link from "next/link"
 
 # Introduction
 
-<p className="pt-3 text-[18px] text-foreground/70 font-[300]">MonoLab UI is a copy-paste component library for Next.js, TypeScript, and Tailwind CSS. The design is already built. The code is already yours. All that's
+<p className="pt-3 text-[20px] text-foreground/70 font-[300]">MonoLab UI is a copy-paste component library for Next.js, TypeScript, and Tailwind CSS. The design is already built. The code is already yours. All that's
 left is for you to take it.</p>
 
 ## Why MonoLab UI exists ?
 
-Every component library starts the same way: <span className="underline">`npm install`</span> , wrap your app in a provider, and hope the next major version doesn't break your build. Then reality arrives. The library's design decisions slowly become yours whether you agree with them or not. You override styles with <span className="underline">`!important`</span> , you wrap components to change behavior they never exposed, and one day you're maintaining a fork of someone else's abstraction — three layers deep — just to change a
-border radius.
+<p className="text-[18px]">Every component library starts the same way: <span className="underline">`npm install`</span> , wrap your app in a provider, and hope the next major version doesn't break your build. Then reality arrives. The library's design decisions slowly become yours whether you agree with them or not. You override styles with <span className="underline">`!important`</span> , you wrap components to change behavior they never exposed, and one day you're maintaining a fork of someone else's abstraction — three layers deep — just to change a
+border radius.</p>
 
 <br/>
 
-<div className="rounded-xl border border-green-500/40 bg-[#14532d] px-3 py-2 text-white">
-  MonoLab UI takes a different position: <strong>you shouldn't adopt a library's decisions. You should take its work.</strong>
+<div className="rounded-xl border border-dashed border-primary bg-primary/30 px-3 py-2 text-foreground">
+  <strong> MonoLab UI takes a different position: you shouldn't adopt a library's decisions. You should take its work.</strong>
 </div>
 
-### We hold the library to four principles:
+## We hold the library to four principles:
 
-* **Code, not packages.** Every component is a single file you copy into your
-  project. There is nothing to install, nothing to update, and nothing to inherit.
-  Once copied, it is indistinguishable from the code you wrote yourself.
+* <span className="text-[18px]">**Code, not packages.** Every component is a single file you copy into your project. There is nothing to install, nothing to update, and nothing to inherit. Once copied, it is indistinguishable from the code you wrote yourself.</span>
 
-* **Readable by design.** No wrappers, no style engines, no props hiding five
-  layers down. Every component is code your team can read, review, and refactor
-  like the rest of your codebase.
+* <span className="text-[18px]">**Readable by design.** No wrappers, no style engines, no props hiding five layers down. Every component is code your team can read, review, and refactor like the rest of your codebase.</span>
 
-* **Defaults you'd keep.** Each component ships with considered ink-and-paper
-  styling built on design tokens — restrained enough to ship, obvious enough
-  to restyle.
+* <span className="text-[18px]">**Defaults you'd keep.** Each component ships with considered ink-and-paper styling built on design tokens — restrained enough to ship, obvious enough to restyle.</span>
 
-* **No exits required.** Because the code is yours, there is no migration path,
-  no upgrade treadmill, and no moment where the library's roadmap becomes your
-  deadline.
-
-### Code, not packages.
-
-* Every component is a single file you copy into your project. There is nothing to
-install, nothing to update, and nothing to inherit. Once copied, it is
-indistinguishable from the code you wrote yourself.
-
-* No lockfile entries, no peer-dependency warnings, no changelogs to track. The
-component lives where your code lives — so when your team refactors, it gets
-refactored with everything else.
-
-### Readable by design.
-
-* No wrappers, no style engines, no props hiding five layers down. Every component
-is code your team can read, review, and refactor like the rest of your codebase.
-
-* Open the file and you see the whole story in one screen: markup, classes, and
-state. What you read in a code review is exactly what renders in the browser —
-there is no indirection between the two.
-
-### Defaults you'd keep.
-
-* Each component ships with considered ink-and-paper styling built on design
-tokens — restrained enough to ship, obvious enough to restyle.
-
-* The out-of-the-box look is opinionated but quiet: one accent, hairline borders,
-no shadows or gradients. Restyling means editing the class strings you can
-already see — not fighting a theme object or an override API.
-
-### No exits required.
-
-* Because the code is yours, there is no migration path, no upgrade treadmill, and
-no moment where the library's roadmap becomes your deadline.
-
-* Major versions of MonoLab UI can change whatever they want without touching you,
-because nothing you copied is linked back to us. Adoption is a one-way door in
-the best sense: the day you stop pulling updates, nothing breaks.
+* <span className="text-[18px]">**No exits required.** Because the code is yours, there is no migration path, no upgrade treadmill, and no moment where the library's roadmap becomes your deadline.</span>
 
 
-### Where to next
+## Code, not packages.
+
+* <span className="text-[18px]">Every component is a single file you copy into your project. There is nothing to install, nothing to update, and nothing to inherit. Once copied, it is indistinguishable from the code you wrote yourself.</span>
+
+* <span className="text-[18px]">No lockfile entries, no peer-dependency warnings, no changelogs to track. The component lives where your code lives — so when your team refactors, it gets refactored with everything else.</span>
+
+## Readable by design.
+
+* <span className="text-[18px]">No wrappers, no style engines, no props hiding five layers down. Every component is code your team can read, review, and refactor like the rest of your codebase.</span>
+
+* <span className="text-[18px]">Open the file and you see the whole story in one screen: markup, classes, and state. What you read in a code review is exactly what renders in the browser — there is no indirection between the two.</span>
+
+
+## Defaults you'd keep.
+* <span className="text-[18px]">Each component ships with considered ink-and-paper styling built on design tokens — restrained enough to ship, obvious enough to restyle.</span>
+
+* <span className="text-[18px]">The out-of-the-box look is opinionated but quiet: one accent, hairline borders, no shadows or gradients. Restyling means editing the class strings you can already see — not fighting a theme object or an override API.</span>
+
+## No exits required.
+
+* <span className="text-[18px]">Because the code is yours, there is no migration path, no upgrade treadmill, and no moment where the library's roadmap becomes your deadline.</span>
+
+* <span className="text-[18px]">Major versions of MonoLab UI can change whatever they want without touching you, because nothing you copied is linked back to us. Adoption is a one-way door in the best sense: the day you stop pulling updates, nothing breaks.</span>
+
+## Where to next
+
+<div className="flex w-full justify-end">
+  <a
+    href="/docs/installation"
+    className="inline-flex items-center gap-2 rounded-lg bg-transparent px-4 py-2 text-sm text-foreground"
+  >
+    Installation
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="m6 17 5-5-5-5" />
+      <path d="m13 17 5-5-5-5" />
+    </svg>
+  </a>
+</div>

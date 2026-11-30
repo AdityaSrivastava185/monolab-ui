@@ -70,8 +70,8 @@ export default function TableOfContents() {
   };
 
   return (
-    <div className="hidden w-64 shrink-0 xl:block">
-      <div className="sticky top-0 h-screen overflow-y-auto border-l border-brand-gray-darker py-12 pl-8 pr-6">
+    <div className="hidden w-80 shrink-0 xl:block">
+      <div className="sticky top-0 h-screen overflow-y-auto py-12 pr-6 font-inter">
         <div className="flex items-center gap-2">
           <List size={16} className="text-foreground" />
           <p className="text-sm font-medium text-foreground">On this page</p>

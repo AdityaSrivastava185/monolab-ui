@@ -1,26 +1,38 @@
 import type { MDXComponents } from "mdx/types";
 
-/* MDX elements mapped to the site's prose styling — same tokens and classes
-   the docs pages use, so MDX content renders with the established design. */
+/* MDX elements mapped to the docs typography — tokens only, matching the
+   three-column docs design (Firecrawl-style). */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     h1: ({ children }) => (
-      <h1 className="text-3xl font-normal">{children}</h1>
+      <h1 className="text-4xl font-light tracking-tight text-foreground">
+        {children}
+      </h1>
     ),
     h2: ({ children }) => (
-      <h2 className="scroll-m-20 border-b border-brand-gray-darker pb-2 text-2xl">
+      <h2 className="scroll-mt-24 pb-4 pt-16 text-2xl font-light tracking-tight text-foreground">
         {children}
       </h2>
     ),
-    h3: ({ children }) => <h3 className="text-xl">{children}</h3>,
-    p: ({ children }) => <p className="text-lg leading-7">{children}</p>,
+    h3: ({ children }) => (
+      <h3 className="scroll-mt-24 pb-2 pt-10 text-xl font-light text-foreground">
+        {children}
+      </h3>
+    ),
+    p: ({ children }) => (
+      <p className="text-[15px] leading-relaxed text-foreground/80">{children}</p>
+    ),
     ul: ({ children }) => (
       <ul className="my-6 ml-6 list-disc space-y-2">{children}</ul>
     ),
     ol: ({ children }) => (
       <ol className="my-6 ml-6 list-decimal space-y-2">{children}</ol>
     ),
-    li: ({ children }) => <li className="leading-7">{children}</li>,
+    li: ({ children }) => (
+      <li className="text-[15px] leading-relaxed text-foreground/80">
+        {children}
+      </li>
+    ),
     strong: ({ children }) => (
       <strong className="font-medium text-foreground">{children}</strong>
     ),
@@ -39,12 +51,12 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     ),
     hr: () => <hr className="border-brand-gray-darker" />,
     code: ({ children }) => (
-      <code className="rounded-md bg-brand-tag-bg px-1.5 py-0.5 font-mono text-sm">
+      <code className="rounded bg-surface px-1.5 py-0.5 font-mono text-sm text-foreground">
         {children}
       </code>
     ),
     pre: ({ children }) => (
-      <pre className="my-6 overflow-x-auto rounded-xl border border-brand-gray-darker bg-background-secondary p-5 font-mono text-sm leading-relaxed text-foreground/80 [&_code]:rounded-none [&_code]:bg-transparent [&_code]:p-0">
+      <pre className="my-6 overflow-x-auto rounded-xl border border-brand-gray-darker bg-surface p-5 font-mono text-sm leading-relaxed text-foreground/80 [&_code]:rounded-none [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit">
         {children}
       </pre>
     ),

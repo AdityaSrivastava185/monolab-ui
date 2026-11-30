@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -22,6 +21,8 @@ const isActive = (item: DocsNavItem, pathname: string) => {
   );
 };
 
+/* An item with children: expansion is local state, auto-expanded on mount
+   when the active route is inside it. */
 function ItemWithChildren({
   item,
   pathname,
@@ -37,21 +38,12 @@ function ItemWithChildren({
       <div className="flex items-center">
         <Link
           href={item.href ?? "#"}
-          className={`flex flex-1 items-center gap-3 rounded-lg px-2 py-2 text-sm transition-colors duration-200 ${
+          className={`flex flex-1 items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors duration-200 ${
             active
-              ? "bg-brand-gray-dark text-foreground"
-              : "text-brand-gray-light hover:bg-brand-gray-dark hover:text-foreground"
+              ? "bg-surface text-foreground"
+              : "text-foreground/50 hover:text-foreground"
           } ${FOCUS_RING}`}
         >
-          {item.icon ? (
-            <item.icon
-              size={16}
-              className={
-                active ? "text-brand-orange" : "text-brand-gray-light"
-              }
-            />
-          ) : null}
-
           {item.title}
         </Link>
 
@@ -60,7 +52,7 @@ function ItemWithChildren({
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
           aria-label={`${expanded ? "Collapse" : "Expand"} ${item.title}`}
-          className={`rounded-md p-1 text-brand-gray-light transition-colors hover:text-foreground ${FOCUS_RING}`}
+          className={`rounded-md p-1 text-muted transition-colors hover:text-foreground ${FOCUS_RING}`}
         >
           <ChevronRight
             size={14}
@@ -72,7 +64,7 @@ function ItemWithChildren({
       </div>
 
       {expanded && (
-        <div className="ml-7 flex flex-col border-l border-brand-gray-darker pl-2">
+        <div className="ml-3 flex flex-col border-l border-brand-gray-darker pl-2">
           {item.children?.map((child) => {
             const childActive =
               child.href !== undefined && pathname === child.href;
@@ -81,10 +73,10 @@ function ItemWithChildren({
               <Link
                 key={child.title}
                 href={child.href ?? "#"}
-                className={`rounded-lg px-2 py-1.5 text-sm transition-colors duration-200 ${
+                className={`rounded-lg px-3 py-1.5 text-sm transition-colors duration-200 ${
                   childActive
-                    ? "bg-brand-gray-dark text-brand-orange"
-                    : "text-brand-gray-light hover:bg-brand-gray-dark hover:text-foreground"
+                    ? "bg-surface text-foreground"
+                    : "text-foreground/50 hover:text-foreground"
                 } ${FOCUS_RING}`}
               >
                 {child.title}
@@ -101,7 +93,7 @@ const DocsSidebar = () => {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 flex h-screen w-[270px] shrink-0 flex-col border-r border-background bg-[#17171b]">
+    <aside className="sticky top-0 hidden h-screen w-64 shrink-0 flex-col border-r border-brand-gray-darker bg-background lg:flex">
       {/* Header */}
       <div className="flex items-center justify-between px-4 pt-4">
         <div className="flex items-center gap-2.5">
@@ -109,14 +101,6 @@ const DocsSidebar = () => {
             MonoLab UI
           </span>
         </div>
-
-        <button
-          type="button"
-          aria-label="Search docs"
-          className={`rounded-md p-1.5 text-brand-gray-light transition-colors hover:bg-brand-gray-dark hover:text-foreground ${FOCUS_RING}`}
-        >
-          <Search size={16} />
-        </button>
       </div>
 
       {/* Navigation */}
@@ -127,7 +111,7 @@ const DocsSidebar = () => {
         {docsNav.map((group, groupIndex) => (
           <div key={group.title}>
             <p
-              className={`px-2 pb-2 text-sm tracking-wider text-brand-gray-light ${
+              className={`px-3 pb-2 text-[13px] ${
                 groupIndex === 0 ? "pt-2" : "pt-6"
               }`}
             >
@@ -149,21 +133,14 @@ const DocsSidebar = () => {
                     {...(item.href?.startsWith("http")
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}
-                    className={`flex items-center gap-3 rounded-lg px-2 py-1 text-[15px] transition-colors duration-200 font-sans ${
+                    className={`flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors duration-200 tracking-wide font-inter ${
                       isActive(item, pathname)
-                        ? "bg-brand-gray-dark text-foreground "
-                        : "text-foreground hover:bg-brand-gray-light/20 hover:text-foreground"
+                        ? "bg-surface text-foreground"
+                        : "text-foreground/50 hover:text-foreground"
                     } ${FOCUS_RING}`}
                   >
                     {item.icon ? (
-                      <item.icon
-                        size={16}
-                        className={
-                          isActive(item, pathname)
-                            ? "text-foreground"
-                            : "text-foreground"
-                        }
-                      />
+                      <item.icon size={16} className="shrink-0" />
                     ) : null}
 
                     {item.title}
@@ -176,7 +153,7 @@ const DocsSidebar = () => {
       </nav>
 
       {/* Footer */}
-      <div className="border-t border-brand-gray-darker px-4 py-4">
+      <div className="px-4 py-4">
         <Link
           href="https://github.com/AdityaSrivastava185/monolab-ui"
           target="_blank"

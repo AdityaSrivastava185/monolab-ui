@@ -1,13 +1,19 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
-import { Familjen_Grotesk } from "next/font/google";
+import { Familjen_Grotesk, Inter } from "next/font/google";
 // import { PostHogProvider } from "./providers";
 import { Analytics } from "@vercel/analytics/next";
 
 const familjenGrotesk = Familjen_Grotesk({
   variable: "--font-familjen-grotesk",
   subsets: ["latin"],
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-inter",
 });
 
 
@@ -31,7 +37,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`dark ${familjenGrotesk.variable} `} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`dark ${familjenGrotesk.variable} ${inter.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-full flex flex-col">
         <ThemeProvider
           attribute="class"

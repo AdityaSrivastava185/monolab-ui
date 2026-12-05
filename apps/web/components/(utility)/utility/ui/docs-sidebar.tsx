@@ -125,7 +125,7 @@ const DocsSidebar = () => {
                     {...(item.href?.startsWith("http")
                       ? { target: "_blank", rel: "noreferrer" }
                       : {})}
-                    className={`flex items-center gap-2 rounded-lg px-3 py-1.5 transition-colors duration-200 tracking-wide text-[15px] ${
+                    className={`flex items-center gap-4 rounded-lg px-3 py-1.5 transition-colors duration-200 tracking-wide text-[15px] ${
                       isActive(item, pathname)
                         ? "bg-surface text-foreground"
                         : "text-foreground/50 hover:text-foreground"

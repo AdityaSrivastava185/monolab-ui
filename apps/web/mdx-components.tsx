@@ -4,18 +4,29 @@ import type { MDXComponents } from "mdx/types";
    three-column docs design (Firecrawl-style). */
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
-    h1: ({ children }) => (
-      <h1 className="text-4xl font-light tracking-tight text-foreground">
+    h1: ({ children, ...props }) => (
+      <h1
+        {...props}
+        className="text-4xl font-light tracking-tight text-foreground"
+      >
         {children}
       </h1>
     ),
-    h2: ({ children }) => (
-      <h2 className="scroll-mt-24 pb-4 pt-16 text-2xl font-light tracking-tight text-foreground">
+
+    h2: ({ children, ...props }) => (
+      <h2
+        {...props}
+        className="scroll-mt-24 pb-3 pt-8 text-2xl font-light tracking-tight text-foreground"
+      >
         {children}
       </h2>
     ),
-    h3: ({ children }) => (
-      <h3 className="scroll-mt-24 pb-2 pt-10 text-xl font-light text-foreground">
+
+    h3: ({ children, ...props }) => (
+      <h3
+        {...props}
+        className="scroll-mt-24 pb-2 pt-5 text-xl font-light text-foreground"
+      >
         {children}
       </h3>
     ),

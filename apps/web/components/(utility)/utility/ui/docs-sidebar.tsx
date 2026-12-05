@@ -1,0 +1,163 @@
+"use client";
+
+import React, { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ChevronRight, Github, Search } from "lucide-react";
+import docsNav, { type DocsNavItem } from "@/config/docs-nav";
+
+export { default as docsNavConfig } from "@/config/docs-nav";
+
+const FOCUS_RING =
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+const isActive = (item: DocsNavItem, pathname: string) => {
+  if (item.href && pathname === item.href) return true;
+
+  return (
+    item.children?.some(
+      (child) => child.href && pathname === child.href
+    ) ?? false
+  );
+};
+
+/* An item with children: expansion is local state, auto-expanded on mount
+   when the active route is inside it. */
+function ItemWithChildren({
+  item,
+  pathname,
+}: {
+  item: DocsNavItem;
+  pathname: string;
+}) {
+  const active = isActive(item, pathname);
+  const [expanded, setExpanded] = useState(active);
+
+  return (
+    <div>
+      <div className="flex items-center">
+        <Link
+          href={item.href ?? "#"}
+          className={`flex flex-1 items-center gap-2 rounded-lg px-3 py-1.5 text-sm transition-colors duration-200 ${
+            active
+              ? "bg-surface text-foreground"
+              : "text-foreground/50 hover:text-foreground"
+          } ${FOCUS_RING}`}
+        >
+          {item.title}
+        </Link>
+
+        <button
+          type="button"
+          onClick={() => setExpanded((value) => !value)}
+          aria-expanded={expanded}
+          aria-label={`${expanded ? "Collapse" : "Expand"} ${item.title}`}
+          className={`rounded-md p-1 text-muted transition-colors hover:text-foreground ${FOCUS_RING}`}
+        >
+          <ChevronRight
+            size={14}
+            className={`transition-transform duration-200 ${
+              expanded ? "rotate-90" : ""
+            }`}
+          />
+        </button>
+      </div>
+
+      {expanded && (
+        <div className="ml-3 flex flex-col border-l border-brand-gray-darker pl-2">
+          {item.children?.map((child) => {
+            const childActive =
+              child.href !== undefined && pathname === child.href;
+
+            return (
+              <Link
+                key={child.title}
+                href={child.href ?? "#"}
+                className={`rounded-lg px-3 py-1.5 text-sm transition-colors duration-200 ${
+                  childActive
+                    ? "bg-surface text-foreground"
+                    : "text-foreground/50 hover:text-foreground"
+                } ${FOCUS_RING}`}
+              >
+                {child.title}
+              </Link>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}
+
+const DocsSidebar = () => {
+  const pathname = usePathname();
+
+  return (
+    <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col border-r border-brand-gray-darker bg-background lg:flex">
+
+      {/* Navigation */}
+      <nav
+        aria-label="Docs"
+        className="flex-1 overflow-y-auto pr-3 py-4"
+      >
+        {docsNav.map((group, groupIndex) => (
+          <div key={group.title}>
+            <p
+              className={`px-3 pb-2 text-[13px] ${
+                groupIndex === 0 ? "pt-2" : "pt-6"
+              }`}
+            >
+              {group.title}
+            </p>
+
+            <div className="flex flex-col gap-0.5">
+              {group.items.map((item) =>
+                item.children ? (
+                  <ItemWithChildren
+                    key={item.title}
+                    item={item}
+                    pathname={pathname}
+                  />
+                ) : (
+                  <Link
+                    key={item.title}
+                    href={item.href ?? "#"}
+                    {...(item.href?.startsWith("http")
+                      ? { target: "_blank", rel: "noreferrer" }
+                      : {})}
+                    className={`flex items-center gap-4 rounded-lg px-3 py-1.5 transition-colors duration-200 tracking-wide text-[15px] ${
+                      isActive(item, pathname)
+                        ? "bg-surface text-foreground"
+                        : "text-foreground/50 hover:text-foreground"
+                    } ${FOCUS_RING}`}
+                  >
+                    {item.icon ? (
+                      <item.icon size={16} className="shrink-0" />
+                    ) : null}
+
+                    {item.title}
+                  </Link>
+                )
+              )}
+            </div>
+          </div>
+        ))}
+      </nav>
+
+      {/* Footer */}
+      <div className="px-4 py-4">
+        <Link
+          href="https://github.com/AdityaSrivastava185/monolab-ui"
+          target="_blank"
+          rel="noreferrer"
+          className={`flex items-center gap-2.5 rounded-lg px-2 py-2 text-sm text-brand-gray-light transition-colors hover:bg-brand-gray-dark hover:text-foreground ${FOCUS_RING}`}
+        >
+          <Github size={16} className="shrink-0" />
+          View source
+        </Link>
+      </div>
+    </aside>
+  );
+};
+
+export default DocsSidebar;

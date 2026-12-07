@@ -4,6 +4,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { Familjen_Grotesk, Inter } from "next/font/google";
 // import { PostHogProvider } from "./providers";
 import { Analytics } from "@vercel/analytics/next";
+import { RootProvider } from 'fumadocs-ui/provider/next';
+import { DocsSearch } from "@/components/(utility)/utility/DocsSearch";
 
 const familjenGrotesk = Familjen_Grotesk({
   variable: "--font-familjen-grotesk",
@@ -43,16 +45,20 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          {/* <PostHogProvider>{children}</PostHogProvider> */}
-          {children}
-          <Analytics />
-        </ThemeProvider>
+        <RootProvider search={{
+          SearchDialog: DocsSearch,
+        }}>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="dark"
+            enableSystem
+            disableTransitionOnChange
+          >
+            {/* <PostHogProvider>{children}</PostHogProvider> */}
+            {children}
+            <Analytics />
+          </ThemeProvider>
+        </RootProvider>
       </body>
     </html>
   );

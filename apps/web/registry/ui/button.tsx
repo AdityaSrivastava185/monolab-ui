@@ -17,10 +17,10 @@ const sizeClasses = {
 };
 
 const variantClasses = {
-  solid: "bg-brand-orange text-background hover:bg-brand-orange/90",
+  solid: "bg-foreground text-background cursor-pointer",
   outline:
-    "border border-brand-gray-darker bg-transparent text-foreground hover:bg-brand-tag-bg",
-  ghost: "bg-transparent text-muted hover:bg-brand-tag-bg hover:text-foreground",
+    "border border-brand-gray-darker bg-transparent text-foreground hover:bg-brand-tag-bg cursor-pointer",
+  ghost: "bg-transparent text-muted hover:bg-brand-tag-bg hover:text-foreground cursor-pointer",
 };
 
 const Spinner = () => (

@@ -2,8 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import DocsSidebar from "@/components/(utility)/utility/ui/docs-sidebar";
+import { source } from "@/lib/source";
 import { registry, type RegistryEntry } from "@/registry/registry";
-import { getComponentDoc } from "@/content/docs/docs-map";
 import VariantShowcase from "./code-window";
 
 export function generateStaticParams() {
@@ -60,7 +60,7 @@ const page = async ({ params }: { params: Promise<{ id: string }> }) => {
   const entry = registry[id];
   if (!entry) notFound();
 
-  const Doc = getComponentDoc(entry.slug);
+  const hasDoc = Boolean(source.getPage(["components", entry.slug]));
 
   return (
     <div className="flex min-h-screen bg-brand-gray-darker/20">
@@ -101,10 +101,15 @@ const page = async ({ params }: { params: Promise<{ id: string }> }) => {
                 </div>
               </div>
 
-              {/* MDX documentation */}
-              <div className="w-full max-w-3xl space-y-8 py-8 text-lg">
-                {Doc ? <Doc /> : null}
-              </div>
+              {/* Link to the Fumadocs documentation page */}
+              {hasDoc ? (
+                <Link
+                  href={`/docs/components/${entry.slug}`}
+                  className="inline-flex w-fit items-center gap-2 rounded-full border border-brand-gray-darker bg-surface px-4 py-2 text-sm text-foreground transition-colors hover:bg-surface-dark"
+                >
+                  Read the full documentation
+                </Link>
+              ) : null}
 
               {/* Registry-driven sections */}
               <WhenToUseAndFeatures entry={entry} />

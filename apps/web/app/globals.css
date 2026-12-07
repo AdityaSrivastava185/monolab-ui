@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import 'fumadocs-ui/css/black.css';
+@import 'fumadocs-ui/css/preset.css';
 
 :root {
   /* Base Colors */
@@ -101,50 +103,40 @@ body {
   @apply border-x border-brand-gray-darker;
 }
 
-/* Documentation typography spacing overrides */
-
-#docs-content h1,
-#docs-content h2,
-#docs-content h3,
-#docs-content h4 {
-  padding-top: 0 !important;
-  line-height: 1.4 !important;
+/* Sidebar background */
+#nd-sidebar {
+  background-color: #17171b;
+}
+#nd-sidebar {
+  /* scrollbar-width:thin; */
+  scrollbar-color: var(--brand-gray-darker) transparent;
 }
 
-#docs-content h1 {
-  margin-top: 0 !important;
-  margin-bottom: 10px !important;
+#nd-docs-layout {
+  background-color: var(--background);
+  min-height: 100vh;
 }
 
-#docs-content h2 {
-  margin-top: 10px !important;
-  margin-bottom: 10px !important;
+/* Sidebar */
+#nd-sidebar {
+  background-color: var(--background);
 }
 
-#docs-content h3 {
-  margin-top: 10px !important;
-  margin-bottom: 10px !important;
+h1{
+  color: var(--foreground);
 }
 
-#docs-content ul,
-#docs-content ol {
-  margin-top: 6px !important;
-  margin-bottom: 18px !important;
-  padding-left: 24px !important;
+/* Center content and typography */
+#nd-page {
+  font-family: var(--font-inter), sans-serif;
+  font-weight: 400;
+  color: rgb(158 158 158) !important;
 }
 
-#docs-content li {
-  margin-top: 4px !important;
-  margin-bottom: 4px !important;
+#nd-sidebar a[data-active="true"] {
+  color: var(--foreground) !important;
+  background-color: #272628 !important;
 }
-
-#docs-content li p {
-  margin-top: 0 !important;
-  margin-bottom: 6px !important;
-}
-
-#docs-content p {
-  margin-top: 6px !important;
-  margin-bottom: 12px !important;
-  line-height: 1.7 !important;
+:root {
+  --fd-nav-height: 116px !important;
 }

@@ -1,7 +1,7 @@
 // Adding a component to the registry should automatically add it to the COMPONENTS group.
 
 import type { LucideIcon } from "lucide-react";
-import { Blocks, BookOpenText, Component, GalleryVerticalEnd, Github, GlobeLock, PackagePlus, SwatchBook } from "lucide-react";
+import { Blocks, BookOpenText, Component, GalleryVerticalEnd, Github, PackagePlus, SwatchBook } from "lucide-react";
 import { registry } from "@/registry/registry";
 
 export type DocsNavItem = {
@@ -21,12 +21,11 @@ const docsNav: DocsNavGroup[] = [
     title: "Get Started",
     items: [
       // Icons are reserved for top-level misc items (e.g. GitHub) — plain text here.
-      { title: "Introduction", href: "/v1/components", icon: BookOpenText },
-      { title: "Installation", href: "/docs/installation" , icon: PackagePlus},
+      { title: "Introduction", href: "/docs", icon: BookOpenText },
+      { title: "Installation", href: "/docs/installation", icon: PackagePlus },
       { title: "Theming", href: "/docs/theming", icon: SwatchBook },
-      { title: "Globals CSS", href: "/docs", icon: GlobeLock },
-      { title: "How to use", href: "/docs/installation" , icon: GalleryVerticalEnd },
-      { title: "Blocks", href: "/docs/theming", icon: Blocks },
+      { title: "How to use", href: "/docs/how-to-use", icon: GalleryVerticalEnd },
+      { title: "Blocks", href: "/docs/blocks", icon: Blocks },
     ],
   },
   {

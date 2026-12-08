@@ -1,0 +1,92 @@
+---
+title: Alert Dialog
+description: A modal dialog that interrupts the user with important content and expects a response.
+---
+
+<ComponentPreview name="alert-dialog" />
+
+## Add to your project
+
+Every MonoLab UI component is a standalone TypeScript file — there is no
+package to install and no dependency tree to maintain.
+
+1. Create a file in your project, e.g. `components/alert-dialog.tsx`.
+2. Copy the code from the **Code** tab above and paste it in.
+3. Use it anywhere in your app. The only dependency is `react` — no dialog
+   library, no portal package.
+
+## Usage
+
+```tsx
+import AlertDialog from "@/components/alert-dialog";
+
+export default function Page() {
+  return (
+    <AlertDialog
+      trigger="Delete account"
+      title="Are you absolutely sure?"
+      description="This action cannot be undone. This will permanently delete your account from our servers."
+      variant="destructive"
+      actionLabel="Delete"
+      onAction={() => deleteAccount()}
+    />
+  );
+}
+```
+
+The component is uncontrolled by default — it manages its own open state.
+Pass `open` + `onOpenChange` if you need to control it from outside.
+
+## Composition
+
+One element with slots instead of a dozen compound parts:
+
+```
+AlertDialog
+├── trigger      → button that opens the dialog
+└── panel
+    ├── icon        → optional media above the title
+    ├── title       → dialog heading
+    ├── description → body text
+    └── footer
+        ├── Cancel  → dismisses the dialog
+        └── Action  → confirm button (destructive styling via variant)
+```
+
+## Examples
+
+### Basic
+
+A basic alert dialog with a title, description, and cancel and continue
+buttons.
+
+<ComponentPreview name="alert-dialog" variant="basic" />
+
+### Small
+
+Use `size="sm"` for a narrower dialog, optionally with an icon above the
+title.
+
+<ComponentPreview name="alert-dialog" variant="small" />
+
+### Destructive
+
+Use `variant="destructive"` when the confirm button performs an
+irreversible action.
+
+<ComponentPreview name="alert-dialog" variant="destructive" />
+
+## Accessibility
+
+- `role="alertdialog"` with `aria-modal`, a labelled title and a described
+  body.
+- Focus moves into the dialog on open (to the confirm button) and returns
+  to the trigger on close.
+- Focus is trapped inside the panel while open — Tab and Shift+Tab cycle
+  through the dialog's buttons.
+- Escape and backdrop click dismiss the dialog; page scroll locks while it
+  is open.
+
+## API Reference
+
+<PropsTable name="alert-dialog" />

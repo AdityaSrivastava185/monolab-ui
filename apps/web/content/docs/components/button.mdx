@@ -1,0 +1,89 @@
+---
+title: Button
+description: Displays a button or a component that looks like a button.
+---
+
+<ComponentPreview name="button" />
+
+## Add to your project
+
+Every MonoLab UI component is a standalone TypeScript file — there is no
+package to install and no dependency tree to maintain.
+
+1. Create a file in your project, e.g. `components/button.tsx`.
+2. Copy the code from the **Code** tab above and paste it in.
+3. Use it anywhere in your app. The only dependency is `react` — icons come
+   from `lucide-react` only in the examples.
+
+## Usage
+
+```tsx
+import Button from "@/components/button";
+
+export default function Page() {
+  return <Button variant="outline">Button</Button>;
+}
+```
+
+## Variants
+
+Use the `variant` prop to change the treatment: `default`, `secondary`,
+`destructive`, `outline`, `ghost` or `link`.
+
+<ComponentPreview name="button" variant="default" />
+
+## Sizes
+
+Use the `size` prop to change the size: `sm`, `default`, `lg` or the square
+`icon` size for icon-only buttons.
+
+<ComponentPreview name="button" variant="sizes" />
+
+## With Icon
+
+Render icons inside the button with `iconStart` and `iconEnd`. Both slots
+collapse cleanly while the button is loading.
+
+<ComponentPreview name="button" variant="with-icon" />
+
+## Loading
+
+Set `loading` to show a spinner, announce `aria-busy` and disable the
+button while an action is pending.
+
+<ComponentPreview name="button" variant="loading" />
+
+## Rounded
+
+Use the `className` prop to make the button rounded:
+
+```tsx
+<Button className="rounded-full">Rounded</Button>
+```
+
+## As Link
+
+Use the `buttonVariants` helper to make a link look like a button — do not
+wrap an `<a>` inside a `<button>`.
+
+```tsx
+import Link from "next/link";
+import { buttonVariants } from "@/components/button";
+
+<Link href="/login" className={buttonVariants({ variant: "outline" })}>
+  Login
+</Link>
+```
+
+## Accessibility
+
+- Renders a native `<button>`, so keyboard focus, activation and form
+  submission work out of the box.
+- `aria-busy` is set while loading and the button is disabled, so assistive
+  tech and clicks both wait for the action to finish.
+- Icon-only buttons have no text — pass an `aria-label` when using
+  `size="icon"`.
+
+## API Reference
+
+<PropsTable name="button" />

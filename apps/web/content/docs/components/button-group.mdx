@@ -1,0 +1,85 @@
+---
+title: Button Group
+description: A container that groups related buttons together with consistent styling.
+---
+
+<ComponentPreview name="button-group" />
+
+## Add to your project
+
+Every MonoLab UI component is a standalone TypeScript file — there is no
+package to install and no dependency tree to maintain.
+
+1. Create a file in your project, e.g. `components/button-group.tsx`.
+2. Copy the code from the **Code** tab above and paste it in — the file
+   exports `ButtonGroup`, `ButtonGroupSeparator` and `ButtonGroupText`
+   together.
+3. Use it with any buttons, e.g. the [Button](/docs/components/button)
+   component.
+
+## Usage
+
+```tsx
+import { Button } from "@/components/button";
+import { ButtonGroup } from "@/components/button-group";
+
+export default function Page() {
+  return (
+    <ButtonGroup aria-label="Pagination">
+      <Button variant="outline">Previous</Button>
+      <Button variant="outline">Next</Button>
+    </ButtonGroup>
+  );
+}
+```
+
+## Composition
+
+One file, three pieces:
+
+```
+button-group.tsx
+├── ButtonGroup           → container, role="group"
+├── ButtonGroupSeparator  → visual divider, adapts to orientation
+└── ButtonGroupText       → label block for input + action pairs
+```
+
+## Examples
+
+### Orientation
+
+Set `orientation="vertical"` to stack the buttons — corners are squared on
+the correct edges automatically.
+
+<ComponentPreview name="button-group" variant="orientation" />
+
+### Separator
+
+Buttons with the `outline` variant join seamlessly. For filled variants, a
+separator between buttons improves the visual hierarchy.
+
+<ComponentPreview name="button-group" variant="separator" />
+
+### With Text
+
+Use `ButtonGroupText` for a label attached to a button — or an input, since
+it accepts any children.
+
+<ComponentPreview name="button-group" variant="text" />
+
+## Button Group vs Toggle Group
+
+- Use **Button Group** when the buttons perform actions.
+- Use a **Toggle Group** when the buttons toggle a state (coming soon).
+
+## Accessibility
+
+- The container has `role="group"` — label it with `aria-label` or
+  `aria-labelledby`.
+- Use Tab to move between the buttons in the group; the focused button is
+  lifted above its siblings so its focus ring stays visible.
+- The separator and icons are hidden from assistive tech.
+
+## API Reference
+
+<PropsTable name="button-group" />

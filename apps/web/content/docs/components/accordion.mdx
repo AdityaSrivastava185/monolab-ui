@@ -1,0 +1,94 @@
+---
+title: Accordion
+description: A vertically stacked set of interactive headings that each reveal a section of content.
+---
+
+<ComponentPreview name="accordion" />
+
+## Add to your project
+
+Every MonoLab UI component is a standalone TypeScript file — there is no
+package to install and no dependency tree to maintain.
+
+1. Create a file in your project, e.g. `components/accordion.tsx`.
+2. Copy the code from the **Code** tab above and paste it in.
+3. Use it anywhere in your app. The only dependencies are `react` and
+   `lucide-react`.
+
+## Usage
+
+```tsx
+import Accordion from "@/components/accordion";
+
+const items = [
+  {
+    id: "create-account",
+    title: "How do I create an account?",
+    content:
+      'Click the "Sign Up" button in the top right corner and follow the registration process.',
+  },
+  {
+    id: "forgot-password",
+    title: "I forgot my password. What should I do?",
+    content:
+      'Click on "Forgot Password" on the login page and follow the instructions sent to your email.',
+  },
+];
+
+export default function Page() {
+  return <Accordion items={items} />;
+}
+```
+
+The file ships with built-in FAQ items, so even `<Accordion />` with no props
+renders a working accordion. Pass your own `items` to replace them.
+
+## Composition
+
+An accordion is a list of item data, one entry per section:
+
+```
+Accordion
+├── items[0] → { id, title, content }
+├── items[1] → { id, title, content }
+└── items[n] → { id, title, content }
+```
+
+- `id` — stable identifier used to track the open state.
+- `title` — text of the clickable heading.
+- `content` — anything React can render: text, links, other components.
+
+## Examples
+
+### Basic
+
+One section open at a time — opening a section closes the previous one. The
+first section is open by default.
+
+<ComponentPreview name="accordion" variant="basic" />
+
+### Multiple
+
+Any number of sections can stay open at the same time. Each section toggles
+independently.
+
+<ComponentPreview name="accordion" variant="multiple" />
+
+## Accessibility
+
+- Each heading is a native `<button>`, so keyboard focus and activation work
+  out of the box.
+- `aria-expanded` reflects the open state and `aria-controls` links each
+  button to its content region.
+- Content regions are labelled by their trigger, so screen readers announce
+  which section is being read.
+
+## API Reference
+
+### Basic
+
+<PropsTable name="accordion" variant="basic" />
+
+### Multiple
+
+<PropsTable name="accordion" variant="multiple" />

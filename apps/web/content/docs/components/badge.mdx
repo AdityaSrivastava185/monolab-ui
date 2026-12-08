@@ -1,0 +1,76 @@
+---
+title: Badge
+description: Displays a badge or a component that looks like a badge.
+---
+
+<ComponentPreview name="badge" />
+
+## Add to your project
+
+Every MonoLab UI component is a standalone TypeScript file — there is no
+package to install and no dependency tree to maintain.
+
+1. Create a file in your project, e.g. `components/badge.tsx`.
+2. Copy the code from the **Code** tab above and paste it in.
+3. Use it anywhere in your app. The only dependency is `react` — icons come
+   from `lucide-react` only in the examples.
+
+## Usage
+
+```tsx
+import Badge from "@/components/badge";
+
+export default function Page() {
+  return (
+    <>
+      <Badge>Badge</Badge>
+      <Badge variant="outline">Outline</Badge>
+      <Badge variant="destructive">Destructive</Badge>
+    </>
+  );
+}
+```
+
+## Variants
+
+Use the `variant` prop to change the treatment: `default`, `secondary`,
+`destructive`, `outline` or `ghost`.
+
+<ComponentPreview name="badge" variant="default" />
+
+## With Icon
+
+Render icons inside the badge on either side of the label with `iconStart`
+and `iconEnd`.
+
+<ComponentPreview name="badge" variant="with-icon" />
+
+## With Spinner
+
+Render a spinner inside the badge for pending states like deleting or
+generating. Any spinning element passed to `iconStart` works — the example
+below is a plain span, so no extra component is needed.
+
+<ComponentPreview name="badge" variant="with-spinner" />
+
+## As Link
+
+Use the `badgeVariants` helper to make a link look like a badge.
+
+```tsx
+import Link from "next/link";
+import { badgeVariants } from "@/components/badge";
+
+<Link href="/docs" className={badgeVariants({ variant: "outline" })}>
+  Open docs
+</Link>
+```
+
+## Custom Colors
+
+You can customize the colors of a badge by adding classes such as
+`bg-emerald-600 text-white` to the `Badge` component.
+
+## API Reference
+
+<PropsTable name="badge" />

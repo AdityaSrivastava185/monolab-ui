@@ -8,6 +8,12 @@ import { alertMeta } from "./alert/meta";
 import { alertPreviews } from "./demos/alert/previews";
 import { alertDialogMeta } from "./alert-dialog/meta";
 import { alertDialogPreviews } from "./demos/alert-dialog/previews";
+import { badgeMeta } from "./badge/meta";
+import { badgePreviews } from "./demos/badge/previews";
+import { buttonMeta } from "./button/meta";
+import { buttonPreviews } from "./demos/button/previews";
+import { buttonGroupMeta } from "./button-group/meta";
+import { buttonGroupPreviews } from "./demos/button-group/previews";
 
 export const componentRegistry: ComponentRegistryEntry[] = [
   {
@@ -21,6 +27,18 @@ export const componentRegistry: ComponentRegistryEntry[] = [
   {
     meta: alertDialogMeta,
     previews: alertDialogPreviews,
+  },
+  {
+    meta: badgeMeta,
+    previews: badgePreviews,
+  },
+  {
+    meta: buttonMeta,
+    previews: buttonPreviews,
+  },
+  {
+    meta: buttonGroupMeta,
+    previews: buttonGroupPreviews,
   },
 ];
 

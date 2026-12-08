@@ -665,6 +665,7 @@ const HeroBlock2 = () => {
           </div>
         </div>
       </div>
+      
     </>
   );
 };

@@ -1,0 +1,94 @@
+---
+title: Alert
+description: Displays a callout for user attention.
+---
+
+<ComponentPreview name="alert" />
+
+## Add to your project
+
+Every MonoLab UI component is a standalone TypeScript file — there is no
+package to install and no dependency tree to maintain.
+
+1. Create a file in your project, e.g. `components/alert.tsx`.
+2. Copy the code from the **Code** tab above and paste it in.
+3. Use it anywhere in your app. The only dependencies are `react` and
+   `lucide-react`.
+
+## Usage
+
+```tsx
+import { Info } from "lucide-react";
+import Alert from "@/components/alert";
+
+export default function Page() {
+  return (
+    <Alert
+      icon={<Info size={16} />}
+      title="Heads up!"
+      description="You can copy any component from the docs and paste it straight into your app."
+    />
+  );
+}
+```
+
+The file ships with built-in content, so even `<Alert />` with no props
+renders a complete callout.
+
+## Composition
+
+An alert is a single self-contained element with four slots:
+
+```
+Alert
+├── icon         → defaults to Info / CircleAlert per variant
+├── title        → heading text
+├── description  → body content, any React node
+└── action       → optional element aligned top-right
+```
+
+## Examples
+
+### Default
+
+An informational alert with an icon, title and description. Announced
+politely via `role="status"`.
+
+<ComponentPreview name="alert" variant="default" />
+
+### Destructive
+
+Use `variant="destructive"` for errors and failed operations. The alert
+turns red and is announced assertively via `role="alert"`.
+
+<ComponentPreview name="alert" variant="destructive" />
+
+### With action
+
+Use the `action` slot to add a button or any other element, aligned to the
+top-right of the alert.
+
+```tsx
+<Alert
+  title="Dark mode is now available"
+  description="Enable it under your profile settings to get started."
+  action={
+    <button className="rounded-[0.625rem] border border-[oklch(1_0_0/15%)] px-3 py-1.5 text-sm font-medium">
+      Enable
+    </button>
+  }
+/>
+```
+
+## Accessibility
+
+- Informational alerts use `role="status"` — screen readers announce them
+  without interrupting.
+- Destructive alerts use `role="alert"` — announced assertively, suitable
+  for errors the user must not miss.
+- The default icon is hidden from assistive tech (`aria-hidden`), so only
+  the text is announced.
+
+## API Reference
+
+<PropsTable name="alert" />

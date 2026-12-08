@@ -105,21 +105,21 @@ body {
 
 /* Sidebar background */
 #nd-sidebar {
-  background-color: #17171b;
+  background-color: black;
 }
 #nd-sidebar {
   /* scrollbar-width:thin; */
-  scrollbar-color: var(--brand-gray-darker) transparent;
+  scrollbar-color: var(--brand-gray-darker) ;
 }
 
 #nd-docs-layout {
-  background-color: var(--background);
+  background-color: black;
   min-height: 100vh;
 }
 
 /* Sidebar */
 #nd-sidebar {
-  background-color: var(--background);
+  background-color: black;
 }
 
 h1{
@@ -136,7 +136,4 @@ h1{
 #nd-sidebar a[data-active="true"] {
   color: var(--foreground) !important;
   background-color: #272628 !important;
-}
-:root {
-  --fd-nav-height: 116px !important;
 }
